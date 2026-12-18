@@ -93,11 +93,9 @@ function shopee_aff_api($AppID,$APIkey,$query){
 	$response = curl_exec($curl);
 	if ($response === false) {
 		$curlError = curl_error($curl);
-		curl_close($curl);
 		return array('errors' => array(array('message' => 'CURL error: '.$curlError)));
 	}
 	$httpCode = curl_getinfo($curl, CURLINFO_HTTP_CODE);
-	curl_close($curl);
 	$response = json_decode($response, TRUE);
 	if (!is_array($response)) {
 		return array('errors' => array(array('message' => 'API response không hợp lệ')));
